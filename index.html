@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JobFile - Recommandation d'emploi</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#f4f1ea; color:#22283b; max-width:800px; margin:0 auto; padding:24px; }
+  h1 { color:#22283b; }
+  .upload-box { background:#fff; border:2px dashed #9c7a34; border-radius:8px; padding:24px; margin-bottom:24px; }
+  input[type=file] { margin-bottom:12px; display:block; }
+  button { background:#a2503b; color:#fff; border:none; padding:10px 22px; border-radius:6px; cursor:pointer; font-size:1rem; }
+  button:hover { background:#7e3b2b; }
+  .erreur { background:#fde2e2; color:#a2503b; padding:12px; border-radius:6px; margin-bottom:16px; }
+  .job-card { background:#fff; border-left:4px solid #9c7a34; border-radius:6px; padding:16px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; }
+  .job-info h3 { margin:0 0 4px; }
+  .job-info p { margin:0; color:#555; font-size:0.9rem; }
+  .score-badge { background:#22283b; color:#fff; border-radius:50%; width:56px; height:56px; display:flex; align-items:center; justify-content:center; font-weight:bold; flex-shrink:0; margin-left:12px; }
+</style>
+</head>
+<body>
+
+<h1>JobFile</h1>
+<p>Upload ton CV (.docx ou .pdf) et on te propose les offres les plus adaptees.</p>
+
+<div style="margin-bottom:20px;">
+  <a href="/" style="margin-right:16px; font-weight:bold; color:#a2503b;">Candidat</a>
+  <a href="/employeur" style="margin-right:16px; color:#22283b;">Espace Employeur</a>
+  <a href="/admin" style="color:#22283b;">Espace Administrateur</a>
+</div>
+
+{% if erreur %}
+<div class="erreur">{{ erreur }}</div>
+{% endif %}
+
+<div class="upload-box">
+  <form method="POST" action="/submit" enctype="multipart/form-data">
+    <input type="file" name="userfile" accept=".docx,.pdf" required>
+    <button type="submit">Analyser mon CV</button>
+  </form>
+</div>
+
+{% if job_list %}
+<h2>Offres recommandees</h2>
+{% for job in job_list %}
+<div class="job-card">
+  <div class="job-info">
+    <h3>{{ job['Position'] }}</h3>
+    <p>{{ job['Company'] }} &bull; {{ job['Location'] }}</p>
+  </div>
+  <div class="score-badge">{{ (job['score'] * 100) | round | int }}%</div>
+</div>
+{% endfor %}
+{% endif %}
+
+</body>
+</html>

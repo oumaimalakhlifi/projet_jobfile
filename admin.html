@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JobFile - Espace Administrateur</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#f4f1ea; color:#22283b; max-width:900px; margin:0 auto; padding:24px; }
+  h1 { color:#22283b; }
+  h2 { border-bottom: 2px solid #9c7a34; padding-bottom: 6px; margin-top:36px; }
+  table { width:100%; border-collapse: collapse; background:#fff; margin-top:12px; }
+  th, td { text-align:left; padding:10px; border-bottom:1px solid #eee; font-size:0.9rem; }
+  th { background:#22283b; color:#fff; }
+  button.suppr { background:#a2503b; color:#fff; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; font-size:0.8rem; }
+  button.suppr:hover { background:#7e3b2b; }
+  a.retour { display:inline-block; margin-top:24px; color:#22283b; }
+</style>
+</head>
+<body>
+
+<h1>Espace Administrateur</h1>
+
+
+<div style="margin-bottom:20px;">
+  <a href="/" style="margin-right:16px; color:#22283b;">Candidat</a>
+  <a href="/employeur" style="margin-right:16px; color:#22283b;">Espace Employeur</a>
+  <a href="/admin" style="font-weight:bold; color:#a2503b;">Espace Administrateur</a>
+</div>
+
+
+<h2>Offres publiees ({{ offres|length }})</h2>
+<table>
+  <tr><th>ID</th><th>Poste</th><th>Entreprise</th><th>Ville</th><th>Date</th><th>Action</th></tr>
+  {% for offre in offres %}
+  <tr>
+    <td>{{ offre[0] }}</td>
+    <td>{{ offre[1] }}</td>
+    <td>{{ offre[2] }}</td>
+    <td>{{ offre[3] }}</td>
+    <td>{{ offre[4] }}</td>
+    <td>
+      <form method="POST" action="/admin/supprimer_offre/{{ offre[0] }}" style="margin:0;">
+        <button type="submit" class="suppr">Supprimer</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>Candidats ayant uploade un CV ({{ candidats|length }})</h2>
+<table>
+  <tr><th>ID</th><th>Fichier CV</th><th>Date d'upload</th></tr>
+  {% for candidat in candidats %}
+  <tr>
+    <td>{{ candidat[0] }}</td>
+    <td>{{ candidat[1] }}</td>
+    <td>{{ candidat[2] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<a class="retour" href="/">&larr; Retour a l'accueil</a>
+
+</body>
+</html>

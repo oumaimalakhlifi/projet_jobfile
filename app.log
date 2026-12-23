@@ -1,0 +1,23 @@
+2026-08-23 19:34:22,206 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.74:5000
+2026-08-23 19:34:22,207 - INFO - [33mPress CTRL+C to quit[0m
+2026-08-23 19:34:22,209 - INFO -  * Restarting with stat
+2026-08-23 19:34:23,944 - WARNING -  * Debugger is active!
+2026-08-23 19:34:23,944 - INFO -  * Debugger PIN: 918-565-731
+2026-08-23 19:35:16,099 - INFO - 127.0.0.1 - - [23/Aug/2026 19:35:16] "GET /admin HTTP/1.0" 200 -
+2026-08-23 19:35:19,255 - INFO - 127.0.0.1 - - [23/Aug/2026 19:35:19] "GET /admin HTTP/1.0" 200 -
+2026-08-23 19:35:21,418 - INFO - 127.0.0.1 - - [23/Aug/2026 19:35:21] "GET /employeur HTTP/1.0" 200 -
+2026-08-23 19:35:23,571 - INFO - 127.0.0.1 - - [23/Aug/2026 19:35:23] "GET /employeur HTTP/1.0" 200 -
+2026-08-23 19:35:27,041 - INFO - 127.0.0.1 - - [23/Aug/2026 19:35:27] "GET / HTTP/1.0" 200 -
+2026-08-23 19:35:59,297 - INFO - CV recu : cv2026.pdf
+2026-08-23 19:35:59,957 - INFO - 5 offres recommandees pour cv2026.pdf
+2026-08-23 19:35:59,960 - INFO - 127.0.0.1 - - [23/Aug/2026 19:35:59] "POST /submit HTTP/1.0" 200 -
+2026-08-23 19:36:10,663 - INFO - 127.0.0.1 - - [23/Aug/2026 19:36:10] "GET /employeur HTTP/1.0" 200 -
+2026-08-23 19:37:06,519 - INFO - Nouvelle offre publiee : IG bd chez D
+2026-08-23 19:37:06,519 - INFO - 127.0.0.1 - - [23/Aug/2026 19:37:06] "POST /employeur/publier HTTP/1.0" 200 -
+2026-08-23 19:37:08,958 - INFO - 127.0.0.1 - - [23/Aug/2026 19:37:08] "GET /admin HTTP/1.0" 200 -
+2026-08-23 19:37:14,398 - INFO - Offre supprimee (id=23) par l'administrateur
+2026-08-23 19:37:14,404 - INFO - 127.0.0.1 - - [23/Aug/2026 19:37:14] "[32mPOST /admin/supprimer_offre/23 HTTP/1.0[0m" 302 -
+2026-08-23 19:37:14,430 - INFO - 127.0.0.1 - - [23/Aug/2026 19:37:14] "GET /admin HTTP/1.0" 200 -
